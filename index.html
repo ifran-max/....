@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Snowber ❤️</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff85a1;
+            --bg-color: #fff0f3;
+            --text-color: #4a0e17;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+
+        /* Background Floating Hearts */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            border-bottom-left-radius: 50% 20px;
+            border-bottom-right-radius: 50% 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Interactive Letter Button & Content */
+        .letter-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-top: -40px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .letter-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+        }
+
+        .open-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .open-btn:hover {
+            background-color: #ff1a43;
+            transform: scale(1.05);
+        }
+
+        .letter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1.5s ease-in-out;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .letter-content.open {
+            max-height: 2500px; /* Large enough to fit text */
+            margin-top: 30px;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-indent: 20px;
+        }
+
+        /* Memory Lane / Gallery Grid */
+        .gallery-title {
+            text-align: center;
+            margin: 60px 0 30px;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .gallery-card .emoji-placeholder {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Interactive Quiz Section */
+        .quiz-section {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 50px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .quiz-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .quiz-btn {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 10px 25px;
+            margin: 10px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        #quiz-response {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 30px;
+            color: #cc0029;
+        }
+
+        /* Animations */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.05); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.05); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.4);
+            font-size: 20px;
+            animation: floatUp 5s linear infinite;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="hearts-container"></div>
+
+    <header>
+        <h1>To My Beautiful Snowber ❤️</h1>
+        <p>Connected by heart, no matter the distance.</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Interactive Letter Box -->
+        <div class="letter-box">
+            <h2>📬 Snowber, you have a message...</h2>
+            <p style="margin: 15px 0 25px; color: #777;">Click below to open a special digital love letter written just for you.</p>
+            <button class="open-btn" onclick="toggleLetter()">Click to Open 💖</button>
+            
+            <div class="letter-content" id="loveLetter">
+                <hr style="border: 0; border-top: 1px dashed var(--secondary-color); margin-bottom: 20px;">
+                <p><strong>My Dearest Snowber,</strong> ✨</p>
+                
+                <p>I wanted to create something entirely yours today. Even though there are miles keeping us apart right now, and we haven't had the chance to sit across from each other or share a real meal yet, you feel closer to me than anyone else ever has. You bring a light into my world through my screen that I didn't even know I was missing. Your smile on video, your laugh over voice notes, and the way you care—it completely captivates me. 🥰</p>
+                
+                <p>Sometimes, words alone aren't enough to describe how deeply I feel about you, Snowber. This text might feel long, but even a million pages wouldn't be enough to list all the things I love about you. I love the anticipation of seeing your name pop up on my phone, how you make me feel safe when the world gets loud, and how effortlessly you make me laugh from miles away. You are my calm in every storm. 🌪️☀️</p>
+                
+                <p>Every single day, I find myself dreaming about the moment we finally get to meet. I think about what it will feel like to look into your eyes for real, to hear your voice without a speaker, and to finally hold your hand. Until that day comes, every text, every call, and every shared moment online is a treasure to me. You aren't just someone I talk to; you are my best friend, my secret-keeper, and my favorite part of every day. 🗺️❤️</p>
+
+                <p>Thank you for being exactly who you are. Thank you for your kindness, your beautiful heart, and your patience while we wait for our moment. I promise to stand by your side through everything—celebrating your wins from afar, holding you close in spirit through the tough times, and loving you more with each passing day. 🥂</p>
+                
+                <p>No matter the distance between us or how much time passes before we meet, my heart belongs completely to you, Snowber. Always. Infinitely. Today, tomorrow, and for all the days after that. ♾️</p>
+                
+                <p style="text-align: right; font-style: italic; font-weight: bold; color: var(--primary-color);">Forever & Always yours, <br>Me 💋</p>
+            </div>
+        </div>
+
+        <!-- Memory Lane / Grid (Updated for Long Distance) -->
+        <h2 class="gallery-title">✨ Our Little Things ✨</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <span class="emoji-placeholder">📱</span>
+                <h3>Late Night Calls</h3>
+                <p>Losing track of time talking on the phone until the stars go away.</p>
+            </div>
+            <div class="gallery-card">
+                <span class="emoji-placeholder">💭</span>
+                <h3>Daydreaming</h3>
+                <p>Constantly picturing the exact moment I finally get to hug you tightly.</p>
+            </div>
+            <div class="gallery-card">
+                <span class="emoji-placeholder">✉️</span>
+                <h3>Digital Hugs</h3>
+                <p>Sending sweet emojis and texts to keep you warm across the miles.</p>
+            </div>
+            <div class="gallery-card">
+                <span class="emoji-placeholder">⏳</span>
+                <h3>Counting Days</h3>
+                <p>Every second spent apart is just one step closer to our first perfect date.</p>
+            </div>
+        </div>
+
+        <!-- Interactive Quiz Box -->
+        <div class="quiz-section">
+            <h3>Quick Question: How much do I love you today, Snowber? 🤔</h3>
+            <button class="quiz-btn" onclick="answerQuiz('little')">A Little Bit 🤏</button>
+            <button class="quiz-btn" onclick="answerQuiz('lot')">A Lot! 📈</button>
+            <button class="quiz-btn" onclick="answerQuiz('universe')">To the Moon & Back 🚀</button>
+            <div id="quiz-response"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        Made with Lots of Love for Snowber 💻❤️ | 2026
+    </footer>
+
+    <script>
+        // Smoothly Toggle the Long Letter Open/Close
+        function toggleLetter() {
+            const letter = document.getElementById('loveLetter');
+            const btn = document.querySelector('.open-btn');
+            
+            if (letter.classList.contains('open')) {
+                letter.classList.remove('open');
+                btn.textContent = 'Click to Open 💖';
+            } else {
+                letter.classList.add('open');
+                btn.textContent = 'Close Letter 💌';
+            }
+        }
+
+        // Interactive quiz responses
+        function answerQuiz(choice) {
+            const responseDiv = document.getElementById('quiz-response');
+            if (choice === 'little') {
+                responseDiv.innerHTML = "❌ Error: That option is physically impossible! Try again, Snowber. 😏";
+            } else if (choice === 'lot') {
+                responseDiv.innerHTML = "Close, but it's actually way more than that! 📈❤️";
+            } else if (choice === 'universe') {
+                responseDiv.innerHTML = "✅ CORRECT! Beyond the stars and across galaxies for you, Snowber! 🌌✨";
+                createExplosionOfHearts();
+            }
+        }
+
+        // Generate Floating Background Hearts smoothly
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            const heartsArray = ['❤️', '💖', '💘', '💕', '🌸'];
+            heart.innerText = heartsArray[Math.floor(Math.random() * heartsArray.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; 
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Continuous floating hearts
+        setInterval(createHeart, 400);
+
+        // Fun heart explosion when correct answer is clicked
+        function createExplosionOfHearts() {
+            for(let i = 0; i < 20; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
